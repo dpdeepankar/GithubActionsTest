@@ -1,0 +1,16 @@
+name: Timeout test workflow
+
+on:
+  push:
+
+  workflow_dispatch:
+    
+jobs:
+  test1:
+    runs-on: ubuntu-latest
+    environment: test
+    timeout-minutes: 1
+    steps:
+      - name: sleep 120
+        run: sleep 120
+    
