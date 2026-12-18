@@ -23,7 +23,7 @@ jobs:
   job3:
     runs-on: ubuntu-latest
     needs: job2
-    if: needs.job2.result != 'success'
+    if: needs.*.result != 'failure'
     steps:
       - run: echo "Job3"
 
