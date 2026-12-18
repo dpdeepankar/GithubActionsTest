@@ -29,8 +29,8 @@ jobs:
 
   job4:
     runs-on: ubuntu-latest
-    needs: [job2,job3]
-    if: needs.job2.result == 'success' || needs.job3.result == 'skipped'
+    needs: [job3]
+    if: ${{ needs.job3.result == 'success' || needs.job3.result == 'skipped' }}
     steps:
      - run: echo "job4"
   
